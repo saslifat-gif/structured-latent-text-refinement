@@ -1,0 +1,112 @@
+{
+  "method": "together",
+  "weight": 14,
+  "draws": 32,
+  "selection": "joint",
+  "generator_sha256": "40e4c1046e48863d323186ba4acee22dcbb55f91ab702ea653f178166e8f1324",
+  "judge_sha256": "8b51d49ee39155fe5c99e91542b00f04f147903530289adf6e1025d5bd9314fd",
+  "reader_sha256": "9161721a2d2eda91b4b52c69a96ec6988ba19841799626c10de5f96029ff6f2c",
+  "events_sha256": "9cd3c52a69b543e511f52090fa5c8b878a36db81add3fe7d8b2f71d53356f436",
+  "kaggle": {
+    "split": "confirm",
+    "seed": 87219,
+    "shortlist": 32,
+    "soft_cap": 1240,
+    "locked": true,
+    "context_check": true,
+    "configs": {
+      "final": {
+        "method": "together",
+        "weight": 14,
+        "draws": 32,
+        "selection": "joint"
+      }
+    },
+    "adapted": true
+  },
+  "method_parameters": {
+    "delay": 0,
+    "temperature": 0.82,
+    "final_temperature": 0.6,
+    "repeat": 0.6,
+    "cap": 11,
+    "steps": 18,
+    "method": "events",
+    "strength": 1.0,
+    "sweeps": 0
+  },
+  "dev_split_sha256": "da99c578965f5b67e17ba2176ec9570c0f331e66d92a673600afa90eca47bb4a",
+  "confirm_split_sha256": "68df801a36116a5d2dbc8929a0219b7f77984282d6f793a76c46929ab3baf8c2",
+  "source_hashes": {
+    "selection.py": "4fb79fe71827f2fff4de7e0b0e297e1ea1df0cacb230956097896c9a2aa730d7",
+    "run_selection.py": "c04c732ae1ab9218e4c2d8c4f405b662e7d7b58ec9b2fb0a5352ba66e13e4cb6",
+    "verifier.py": "9ea9e24a7ff4bd8fb2b8676df2def33ff240692d886b943d75c92ef637161468",
+    "reader.py": "5d7aa7f125453cac87bc793c4f52a56e5cfbd07150ed4dc0679bf1281ebbff0c",
+    "quality.py": "c8f4796b88c2331a8cf02b7505c2e3b84bb9661992926005aa6ae4ff9eeac412",
+    "parallel.py": "bd5ccbf59f54133860370a2a8e0c324ac59895f68708993d9d98a769452d8ba5",
+    "fusion.py": "298c715786e30a873a9db55437793241eba4805164a32442ec30e8e65ca07137",
+    "reconsider.py": "dab3f766f5726c7ba6b92fc1b804663f9468b79e59849026167c2186099c0185",
+    "continuous.py": "b1c64704868c40613afd0554280e68d39607a524d4bc3b36e0d7448efa3dcd96",
+    "stories.py": "bb54297dc55ae4b9dac41697653fa15a0ed1cfc4f71275f3ead45fffdac0df75",
+    "events.py": "1632fcd32e05914c8ee40e0c1291c312f9c8bc773b1ded6f19fcd7f556e07f37",
+    "train_events.py": "a45a0cd9800524201506a90c13536300301bff09e5513d016ffc135eb3528bd5",
+    "compare_outputs.py": "257ee552f4541ac39846cb1e5ad1a5b0e67d4a074500592b4cd42caf89eec29e",
+    "blind_review.py": "003927262a9523e11d169ed3cc2377a5cba8a2c3105210aece91d84e673d88b8",
+    "screen.py": "c1ac822c8cd3fcc9663a5033670d8c08987b4649c372c4b83419ec81ba7e3582",
+    "pool_read.py": "cf137ded306c56a42469661fe1b056193ad37f484a1a3da710804820df32ba0f",
+    "counterfactual.py": "9acf310f0f8a1e9f89a7ffc986df0ee595cd493abd7f054ff9f3e69c8e4aa262",
+    "consistency.py": "72467ef17c3e95395034337c01d7daeb12d7b2d3074c3378799e507035b84def",
+    "budget_curve.py": "a18ac96097f65e125267db65a704da2f9a6deaee49da9fef87987fdeb92ce8f4",
+    "diagnostics.py": "f85b2ecbf5dd92d9eca97d27650b9a61d8cef32c285c5c5ef8ada97993315289"
+  },
+  "rationale": "All three sentence regions start together. This schedule tied cool on acceptability with more natural items in the first 24-opening screening. Joint selection on the other 24 gave 13 usable versus 11 for clarity, 11 for detail and 10 for narrative joint. The score uses no completed texts, excludes the reader that failed to transfer and avoids sequential sentence blocks. The development samples are small and exploratory.",
+  "dev_study": "events",
+  "dev_name": "together",
+  "primary": "Final word choice from soft-state selection. No ending, length, or terminal text is input to this selector.",
+  "secondary": "A separate classifier scores each complete text. The top eight by blend and full pool results reuse these same scores.",
+  "controls": [
+    "single",
+    "draft_3",
+    "draft_5",
+    "gaussian",
+    "conditional",
+    "reference",
+    "no_support",
+    "no_flow"
+  ],
+  "review": {
+    "arms": [
+      "selected",
+      "single",
+      "draft_3"
+    ],
+    "seed": 528259,
+    "sample": 64,
+    "usable": [
+      2,
+      3
+    ]
+  },
+  "exploratory": {
+    "arms": [
+      "selected",
+      "verified",
+      "verified8"
+    ],
+    "seed": 17301,
+    "sample": 64,
+    "usable": [
+      2,
+      3
+    ]
+  },
+  "pool_review": {
+    "seed": 189704,
+    "sample": 12,
+    "candidates": 32,
+    "usable": [
+      2,
+      3
+    ]
+  }
+}

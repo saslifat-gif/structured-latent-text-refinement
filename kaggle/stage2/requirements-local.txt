@@ -1,0 +1,16 @@
+# Python 3.11. The Kaggle notebooks use the pinned Kaggle image listed in the run receipts.
+torch==2.11.0
+transformers==4.57.6
+datasets==4.8.5
+numpy==2.4.4
+tokenizers==0.22.2
+safetensors==0.7.0
+huggingface_hub==0.36.2
+# Only needed for the optional memory-mapped CPU classifier
+accelerate==1.13.0
+# Additional offline distribution metrics
+scipy==1.17.1
+scikit-learn==1.8.0
+threadpoolctl==3.5.0
+mauve-text==0.4.0
+faiss-cpu==1.16.1
