@@ -367,3 +367,11 @@ unless the architecture is explicitly changed back to a weighted-loss-only setup
 - Added the optional recovery selector view and candidate inspection under Pairs, with filters for matching one or both facts and for classifier choices. The viewer verifies source identity, length and grade alignment. A separate reading is required before these controls are enabled.
 - Added an isolated test of masked-opening scoring with an untrained, tiny BERT in evaluation mode. It checks word boundaries, ignores changes under padding and rejects mixed openings within one choice set.
 - Stopped local follow-up work at the user's request. The independent 96-case follow-up has 57 generated and 56 text-scored openings. The all-candidate fact replay never started. Added a public aggregate results summary and copy of the frozen configuration, excluding raw stories, private notebook files and weights.
+
+## 2026-12-19
+
+- Added a hosted Colab runner, verified checkpoint transfer, recovery of interrupted cases and offline paired scoring. The frozen encoder, FlowNet, MetricNet and natural velocity are unchanged.
+- Trained a low-rank token detector in a private Kaggle T4 session. Added a pre-decode revision, a matched detector control, extra last-sentence proposals and an experimental shared vocabulary prior. The optional modes leave the original selector available.
+- Completed the previous 96-opening study and an archived 83-opening comparison. The [results](../kaggle/stage2/RESULTS.md) describe the grading limits and the gap in natural writing.
+- Stopped at 25 of 96 cases in the next study. Saved and verified the private records and restart inputs, then released the runtime. This incomplete study has no quality result. The public checkout excludes individual readings and weights.
+- Model tests for the optional modes skip outside Colab. Lightweight checks cover result integrity, masked reading order and comparison alignment.

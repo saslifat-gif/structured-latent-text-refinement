@@ -6,7 +6,13 @@ This experiment asks whether an opening alone can support a readable three-sente
 
 **What “draft-free” means here.** The prior repeatedly predicts soft word distributions. Most of the mass can concentrate on one vocabulary item. The model therefore constructs a detailed internal plan in word-embedding space. It needs multiple bidirectional passes and, for ranked output, multiple candidates. A Gaussian-to-text model in a single pass remains a separate research question.
 
-## Run locally
+## Run in Colab
+
+The current workflow uses a Mac as an editor and sends generation to a hosted Colab CPU. Start with the [private notebook or terminal instructions](colab/README.md). The [token detector](detector/README.md) was trained separately in a private Kaggle T4 session. The notebook offers the original selector, an optional revision of internal states, a search over extra last sentences and a [shared prior](diffusion/README.md). It never needs an example ending. The checkpoint files are separate from the source. See the [19 December findings and stopping point](RESULTS.md#19-december-2026--follow-up).
+
+## Historical local demo
+
+The launchers below run the model on the computer that opens them. Use the Colab workflow above to keep the editor free of model inference.
 
 The Mac launcher in `results/draftfree/2026-12-18/Try DraftFree.command` starts the offline demo in the existing Python environment. Type a short opening, use `/again` for new noise, or `/quit` to finish. The context window allows 30 WordPiece tokens before the special tokens. The terminal shows the seed and the selected draw.
 

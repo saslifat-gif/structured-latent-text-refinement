@@ -224,7 +224,9 @@ def final_view():
             for arm,field in (("selected","selected"),("single","first"),("verified","text_choice"),("verified8","text_eight")):
                 assert group[field]==item["indices"][arm] and grades[group[field]]==item["chosen"][arm]
             group["grades"]=grades
-    make(scores,OUTPUT/"DraftFree.html","selected","draft_3","Held-out comparison",lede,setup,keys,updates,pools,info,supplement)
+    date = "18–19 Dec 2026" if (info or {}).get("paired") and "audit" in info["paired"] else "18 Dec 2026"
+    make(scores,OUTPUT/"DraftFree.html","selected","draft_3","Held-out comparison",lede,setup,keys,updates,pools,info,supplement,
+         date=date)
 
 
 if __name__=="__main__":

@@ -37,7 +37,7 @@ METHODS={
 
 
 def make(directory,dest,main,secondary,label,lede,setup,keys=None,updates=None,pools=None,insights=None,
-         supplement=None):
+         supplement=None, date="18 Dec 2026"):
     scores=json.loads((directory/"scores.json").read_text())
     sets=json.loads((directory/"review.json").read_text())
     overlap=json.loads((directory/"overlap.json").read_text())["metrics"]
@@ -55,7 +55,7 @@ def make(directory,dest,main,secondary,label,lede,setup,keys=None,updates=None,p
     specs={**METHODS,**(updates or {})}
     order=keys or list(sets)
     assert main in order and secondary in order and main!=secondary
-    data=dict(key=scores["prompt_hash"],date="18 Dec 2026",main=main,default=[main,secondary],
+    data=dict(key=scores["prompt_hash"],date=date,main=main,default=[main,secondary],
               methods={},rows=[],label=label,lede=lede,setup=setup)
     if insights is not None:
         data["insights"]=insights

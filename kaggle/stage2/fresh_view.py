@@ -86,7 +86,7 @@ def build():
     setup=("The generation input is a short opening and a random seed. All three soft selectors share 32 candidates and decide before final decoding. The phrase table compares generated development samples with the frequency of short phrases in training endings. "
            "For an extra check, a larger classifier receives eight finished candidates. The assisted model receives most of the original ending. These 96 prompts were reserved after the 512-story experiment and share no tokenized opening with its splits or the training set.")
     make(ROOT/"scores",OUTPUT/"Follow-up.html","specific","clarity","New short stories",lede,setup,
-         keys=FIELDS,updates=labels,insights=info)
+         keys=FIELDS,updates=labels,insights=info,date="18–19 Dec 2026")
 
 
 if __name__=="__main__":
